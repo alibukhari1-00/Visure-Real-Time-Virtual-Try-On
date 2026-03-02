@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Real-Time Virtual Try-On</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>👗 Real-Time Virtual Try-On</h1>
+        <p>AR-Powered Clothing Try-On</p>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Camera View -->
+        <div class="camera-container">
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="canvas"></canvas>
+            <canvas id="overlay"></canvas>
+            
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Loading AI Models...</p>
+            </div>
+
+            <!-- Status Messages -->
+            <div id="status" class="status"></div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="section">
+                <h3>📷 Camera Controls</h3>
+                <button id="startCamera" class="btn btn-primary">Start Camera</button>
+                <button id="stopCamera" class="btn btn-secondary" disabled>Stop Camera</button>
+                <button id="switchCamera" class="btn btn-secondary" disabled>Switch Camera</button>
+            </div>
+
+            <div class="section">
+    <h3>👕 Select Garment</h3>
+    <div class="garment-gallery">
+
+        <!-- T-Shirts -->
+        <div class="garment-item active" data-garment="tshirt-white">
+            <img src="images/garments/tshirt-white.png" alt="White T-Shirt">
+            <span>White T-Shirt</span>
+        </div>
+
+        <div class="garment-item" data-garment="tshirt-black">
+            <img src="images/garments/tshirt-black.png" alt="Black T-Shirt">
+            <span>Black T-Shirt</span>
+        </div>
+
+        <!-- Jackets -->
+        <div class="garment-item" data-garment="jacket-blue">
+            <img src="images/garments/jacket-blue.png" alt="Blue Jacket">
+            <span>Blue Jacket</span>
+        </div>
+
+        <div class="garment-item" data-garment="jacket-red">
+            <img src="images/garments/jacket-red.png" alt="Red Jacket">
+            <span>Red Jacket</span>
+        </div>
+
+        <!-- Dresses -->
+        <div class="garment-item" data-garment="dress-pink">
+            <img src="images/garments/dress-pink.png" alt="Pink Dress">
+            <span>Pink Dress</span>
+        </div>
+
+        <!-- Hoodies -->
+        <div class="garment-item" data-garment="hoodie-gray">
+            <img src="images/garments/hoodie-gray.png" alt="Gray Hoodie">
+            <span>Gray Hoodie</span>
+        </div>
+
+    </div>
+</div>
+
+            <div class="section">
+                <h3>🎨 Garment Color</h3>
+                <div class="color-picker">
+                    <button class="color-btn" data-color="#FF6B6B" style="background: #FF6B6B;"></button>
+                    <button class="color-btn" data-color="#4ECDC4" style="background: #4ECDC4;"></button>
+                    <button class="color-btn active" data-color="#45B7D1" style="background: #45B7D1;"></button>
+                    <button class="color-btn" data-color="#FFA07A" style="background: #FFA07A;"></button>
+                    <button class="color-btn" data-color="#98D8C8" style="background: #98D8C8;"></button>
+                    <button class="color-btn" data-color="#FFD93D" style="background: #FFD93D;"></button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>⚙️ Settings</h3>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="showSkeleton" checked>
+                    <span>Show Body Skeleton</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="showKeypoints" checked>
+                    <span>Show Keypoints</span>
+                </label>
+                <label class="slider-label">
+                    <span>Garment Opacity</span>
+                    <input type="range" id="opacity" min="0" max="100" value="80">
+                    <span id="opacityValue">80%</span>
+                </label>
+            </div>
+
+            <div class="section">
+                <h3>📸 Capture</h3>
+                <button id="capture" class="btn btn-success" disabled>
+                    📸 Take Photo
+                </button>
+            </div>
+
+            <div class="section info">
+                <h3>ℹ️ Instructions</h3>
+                <ol>
+                    <li>Click "Start Camera"</li>
+                    <li>Stand in front of camera (full body visible)</li>
+                    <li>Select a garment type</li>
+                    <li>Choose a color</li>
+                    <li>See real-time try-on!</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Captured Photos Gallery -->
+    <div id="gallery" class="gallery" style="display: none;">
+        <h2>📷 Captured Photos</h2>
+        <div id="galleryContent" class="gallery-content"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
